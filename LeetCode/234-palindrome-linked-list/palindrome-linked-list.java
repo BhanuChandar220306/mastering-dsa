@@ -10,48 +10,32 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        ListNode mid=getMid(head);
-        ListNode secondHead=reverseList(mid);
-        ListNode rereverseHead=secondHead;
-        while(head!=null && secondHead!=null)
-        {
-            if(head.val!=secondHead.val)break;
-            head=head.next;
-            secondHead=secondHead.next;
-        }
-        reverseList(rereverseHead);
-        return head==null || secondHead==null;
-    }
-    public ListNode reverseList(ListNode head)
-    {
-        if(head==null)
-        {
-            return head;
-        }
-        ListNode prev=null;
-        ListNode present=head;
-        while(present !=null)
-        {
-            ListNode next=present.next;
-            present.next=prev;
-            prev=present;
-            present=next;
-            if(next!=null)
-            {
-                next=next.next;
+         ListNode slow = head;
+         ListNode fast = head;
+
+         while( fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+         }
+         ListNode prev = null;
+         ListNode curr = slow;
+
+         while(curr != null){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr=next;
+         }
+         ListNode first = head;
+         ListNode second = prev;
+
+         while(second != null){
+            if(first.val != second.val){
+                return false;
             }
-        }
-        return prev;
-    }
-    public ListNode getMid(ListNode head)
-    {
-        ListNode fast=head;
-        ListNode slow=head;
-        while(fast!=null && fast.next!=null)
-        {
-            slow=slow.next;
-            fast=fast.next.next;
-        }
-        return slow;
+            first = first.next;
+            second = second.next;
+         }
+         return true;
     }
 }
