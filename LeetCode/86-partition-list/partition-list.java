@@ -10,6 +10,7 @@
  */
 class Solution {
     public ListNode partition(ListNode head, int x) {
+        if(head==null || head.next==null)return head;
         ListNode smallDummy=new ListNode();
         ListNode largeDummy=new ListNode();
 
