@@ -1,34 +1,33 @@
+import java.util.Stack;
 class MinStack {
-
-    Stack<Integer> s1;
-    Stack<Integer> s2;
+    Stack<Integer> stack = new Stack<>();
+    Stack<Integer> minstack = new Stack<>();
     public MinStack() {
-        s1=new Stack<>();
-        s2=new Stack<>();
+
     }
     
     public void push(int value) {
-        s1.push(value);
+        stack.push(value);
 
-        if(s2.isEmpty() || value<=s2.peek())
-        {
-            s2.push(value);
-        }else{
-            s2.push(s2.peek());
+        if(minstack.isEmpty() || value <= minstack.peek()){
+            minstack.push(value);
         }
     }
     
     public void pop() {
-        s1.pop();
-        s2.pop();
+        if(stack.peek().equals(minstack.peek())){
+            minstack.pop();
+        }
+        stack.pop();
+
     }
     
     public int top() {
-        return s1.peek();
+         return stack.peek();
     }
     
     public int getMin() {
-        return s2.peek();
+        return minstack.peek();
     }
 }
 
